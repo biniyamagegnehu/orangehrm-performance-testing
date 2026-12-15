@@ -1,0 +1,649 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "auth: login page returns HTTP 200": {
+                "name": "auth: login page returns HTTP 200",
+                "path": "::auth: login page returns HTTP 200",
+                "id": "baa873748adcc2a1d6b646b60fa3a139",
+                "passes": 6,
+                "fails": 0
+            },
+            "auth: login page renders auth-login component": {
+                "name": "auth: login page renders auth-login component",
+                "path": "::auth: login page renders auth-login component",
+                "id": "a1417efd5bfa15405dbeca36bc21c07a",
+                "passes": 6,
+                "fails": 0
+            },
+            "auth: CSRF token extracted": {
+                "passes": 6,
+                "fails": 0,
+                "name": "auth: CSRF token extracted",
+                "path": "::auth: CSRF token extracted",
+                "id": "dcb839394c42dadfb6f735f96640b916"
+            },
+            "login page returns HTTP 200": {
+                "path": "::login page returns HTTP 200",
+                "id": "6adfc237f77c05b3017a071c2f736460",
+                "passes": 103,
+                "fails": 0,
+                "name": "login page returns HTTP 200"
+            },
+            "login page is HTML": {
+                "name": "login page is HTML",
+                "path": "::login page is HTML",
+                "id": "e7dc09246df384872ce1faaac5ee64e8",
+                "passes": 103,
+                "fails": 0
+            },
+            "login page renders auth-login component": {
+                "passes": 103,
+                "fails": 0,
+                "name": "login page renders auth-login component",
+                "path": "::login page renders auth-login component",
+                "id": "1004cab8a4ad45759c47f94bd513475e"
+            },
+            "CSRF token extracted from login page": {
+                "passes": 103,
+                "fails": 0,
+                "name": "CSRF token extracted from login page",
+                "path": "::CSRF token extracted from login page",
+                "id": "78c3f9bcbe1d193917fda63eb9174333"
+            },
+            "auth: login completes with HTTP 200": {
+                "name": "auth: login completes with HTTP 200",
+                "path": "::auth: login completes with HTTP 200",
+                "id": "24cd441930214c2761e6778047463f1e",
+                "passes": 6,
+                "fails": 0
+            },
+            "auth: redirects away from login page": {
+                "passes": 6,
+                "fails": 0,
+                "name": "auth: redirects away from login page",
+                "path": "::auth: redirects away from login page",
+                "id": "4b9c4ea7683194a1673b273ad69ae96c"
+            },
+            "auth: no login or CSRF error returned": {
+                "passes": 6,
+                "fails": 0,
+                "name": "auth: no login or CSRF error returned",
+                "path": "::auth: no login or CSRF error returned",
+                "id": "53cd3cb0b2717e629c6655ac95d562a6"
+            },
+            "authentication redirect completes with HTTP 200": {
+                "name": "authentication redirect completes with HTTP 200",
+                "path": "::authentication redirect completes with HTTP 200",
+                "id": "ba38e24034cc9fdd67c063ba15a4ca0d",
+                "passes": 103,
+                "fails": 0
+            },
+            "authentication redirects away from login page": {
+                "name": "authentication redirects away from login page",
+                "path": "::authentication redirects away from login page",
+                "id": "2aa91e7a963eff3075a59978b48d6232",
+                "passes": 103,
+                "fails": 0
+            },
+            "authenticated response does not show login component": {
+                "path": "::authenticated response does not show login component",
+                "id": "9c1c5ee9b2686ee2b9572bb8c272d439",
+                "passes": 103,
+                "fails": 0,
+                "name": "authenticated response does not show login component"
+            },
+            "authenticated response does not contain login or CSRF error": {
+                "name": "authenticated response does not contain login or CSRF error",
+                "path": "::authenticated response does not contain login or CSRF error",
+                "id": "95002e5842096b875c1d5a8f79a1e8f8",
+                "passes": 103,
+                "fails": 0
+            },
+            "list: returns HTTP 200 JSON": {
+                "name": "list: returns HTTP 200 JSON",
+                "path": "::list: returns HTTP 200 JSON",
+                "id": "d2e74e3d417fe7b2b99fa035283efc46",
+                "passes": 138,
+                "fails": 0
+            },
+            "list: meta.total is non-negative": {
+                "path": "::list: meta.total is non-negative",
+                "id": "9e12f812eebd3e4378079b1c29b77a8f",
+                "passes": 138,
+                "fails": 0,
+                "name": "list: meta.total is non-negative"
+            },
+            "list: candidate items contain expected fields": {
+                "name": "list: candidate items contain expected fields",
+                "path": "::list: candidate items contain expected fields",
+                "id": "3cc888b5812b579892f468b0e4113ff6",
+                "passes": 66,
+                "fails": 0
+            },
+            "search: returns HTTP 200 JSON": {
+                "name": "search: returns HTTP 200 JSON",
+                "path": "::search: returns HTTP 200 JSON",
+                "id": "bd3a5423e1c7b4ad41e786e93a6050d9",
+                "passes": 63,
+                "fails": 0
+            },
+            "search: returns at least one matching vacancy": {
+                "path": "::search: returns at least one matching vacancy",
+                "id": "2073eee8f384daad4fd8ec533088a2e1",
+                "passes": 33,
+                "fails": 0,
+                "name": "search: returns at least one matching vacancy"
+            },
+            "search: returned vacancies match search term": {
+                "fails": 0,
+                "name": "search: returned vacancies match search term",
+                "path": "::search: returned vacancies match search term",
+                "id": "5376375e3e8e243fe545768576c08f3e",
+                "passes": 33
+            },
+            "dashboard returns HTTP 200": {
+                "id": "d231a11d790684de213b86c5d14abca9",
+                "passes": 103,
+                "fails": 0,
+                "name": "dashboard returns HTTP 200",
+                "path": "::dashboard returns HTTP 200"
+            },
+            "dashboard response is HTML": {
+                "id": "22c888e35cc9c7c5770ef0f02f87068c",
+                "passes": 103,
+                "fails": 0,
+                "name": "dashboard response is HTML",
+                "path": "::dashboard response is HTML"
+            },
+            "dashboard URL remains on dashboard route": {
+                "name": "dashboard URL remains on dashboard route",
+                "path": "::dashboard URL remains on dashboard route",
+                "id": "9490f634bcc0b084bcbf0e147bd55852",
+                "passes": 103,
+                "fails": 0
+            },
+            "dashboard renders authenticated app shell instead of login": {
+                "id": "53df21ee1abf3f19d9366bf2b6d089c9",
+                "passes": 103,
+                "fails": 0,
+                "name": "dashboard renders authenticated app shell instead of login",
+                "path": "::dashboard renders authenticated app shell instead of login"
+            },
+            "filter: returns HTTP 200 JSON": {
+                "name": "filter: returns HTTP 200 JSON",
+                "path": "::filter: returns HTTP 200 JSON",
+                "id": "b08bc7615ddedc9ee6acdd4a9665f4e2",
+                "passes": 91,
+                "fails": 0
+            },
+            "filter: returns synthetic PERF_TEST vacancies": {
+                "fails": 0,
+                "name": "filter: returns synthetic PERF_TEST vacancies",
+                "path": "::filter: returns synthetic PERF_TEST vacancies",
+                "id": "fdf7c16575a585a2f5d6eb3dec7727e7",
+                "passes": 39
+            },
+            "filter: returned records match PERF_TEST_ prefix": {
+                "path": "::filter: returned records match PERF_TEST_ prefix",
+                "id": "5987e6c145facbd4f66eff0b8ccb42e0",
+                "passes": 39,
+                "fails": 0,
+                "name": "filter: returned records match PERF_TEST_ prefix"
+            },
+            "filter: filtered total does not exceed overall total": {
+                "name": "filter: filtered total does not exceed overall total",
+                "path": "::filter: filtered total does not exceed overall total",
+                "id": "944c4e9f552af6b677342b174310da99",
+                "passes": 91,
+                "fails": 0
+            },
+            "list: vacancy items contain expected fields": {
+                "passes": 72,
+                "fails": 0,
+                "name": "list: vacancy items contain expected fields",
+                "path": "::list: vacancy items contain expected fields",
+                "id": "813ae24edc29d80c0d7beeef491c7aab"
+            },
+            "pagination: page 1 returns HTTP 200 JSON": {
+                "name": "pagination: page 1 returns HTTP 200 JSON",
+                "path": "::pagination: page 1 returns HTTP 200 JSON",
+                "id": "3862a64aa0047d3cdca9fd680550e912",
+                "passes": 61,
+                "fails": 0
+            },
+            "pagination: page 2 returns HTTP 200 JSON": {
+                "name": "pagination: page 2 returns HTTP 200 JSON",
+                "path": "::pagination: page 2 returns HTTP 200 JSON",
+                "id": "9526d386fb30e2a64e5fcad87d09a7a2",
+                "passes": 61,
+                "fails": 0
+            },
+            "pagination: page 1 respects limit": {
+                "name": "pagination: page 1 respects limit",
+                "path": "::pagination: page 1 respects limit",
+                "id": "a6b6fb4a9700cff6b4705b239dd21046",
+                "passes": 61,
+                "fails": 0
+            },
+            "pagination: page 2 respects limit and offset without overlap": {
+                "name": "pagination: page 2 respects limit and offset without overlap",
+                "path": "::pagination: page 2 respects limit and offset without overlap",
+                "id": "074094bd12894c57fc2d26adb97d842a",
+                "passes": 61,
+                "fails": 0
+            },
+            "filter: returns synthetic PERF_TEST candidates": {
+                "name": "filter: returns synthetic PERF_TEST candidates",
+                "path": "::filter: returns synthetic PERF_TEST candidates",
+                "id": "8f2ca346438ba00c86dd174328593bf5",
+                "passes": 52,
+                "fails": 0
+            },
+            "filter: returned records match synthetic dataset": {
+                "name": "filter: returned records match synthetic dataset",
+                "path": "::filter: returned records match synthetic dataset",
+                "id": "721727c45ec3a876850dac484aed7fb9",
+                "passes": 52,
+                "fails": 0
+            },
+            "search: returns at least one matching candidate": {
+                "id": "75c9b42750a432dfce155498248ca74a",
+                "passes": 30,
+                "fails": 0,
+                "name": "search: returns at least one matching candidate",
+                "path": "::search: returns at least one matching candidate"
+            },
+            "search: returned candidates match candidateName filter": {
+                "fails": 0,
+                "name": "search: returned candidates match candidateName filter",
+                "path": "::search: returned candidates match candidateName filter",
+                "id": "aa056262ffa91f11c81cd0d7ec58d2d8",
+                "passes": 30
+            }
+        }
+    },
+    "metrics": {
+        "vacancy_pagination_duration": {
+            "p(99)": 730.8100000000001,
+            "max": 734,
+            "avg": 619.2,
+            "min": 507,
+            "med": 626.5,
+            "p(90)": 684.5,
+            "p(95)": 707.6999999999999,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "data_sent": {
+            "rate": 642.6017057852321,
+            "count": 175187
+        },
+        "checks": {
+            "passes": 2483,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "vacancy_list_duration": {
+            "p(99)": 399.05138000000017,
+            "max": 417.0087,
+            "avg": 307.9402750000001,
+            "min": 198.7952,
+            "med": 307.07529999999997,
+            "p(90)": 350.88461,
+            "p(95)": 369.083735,
+            "thresholds": {
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false,
+                "avg<1000": false
+            }
+        },
+        "http_5xx_rate": {
+            "passes": 0,
+            "fails": 844,
+            "thresholds": {
+                "rate<0.005": false
+            },
+            "value": 0
+        },
+        "http_req_duration": {
+            "med": 316.0475,
+            "p(90)": 460.60271000000006,
+            "p(95)": 525.3531449999997,
+            "p(99)": 568.7016199999996,
+            "max": 609.0257,
+            "avg": 334.5878659952606,
+            "min": 173.016,
+            "thresholds": {
+                "p(99)<3000": false,
+                "max<5000": false,
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false
+            }
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0.56615,
+            "p(90)": 1.3394400000000002,
+            "p(95)": 1.6582199999999998,
+            "p(99)": 2.046845999999999,
+            "max": 6.9593,
+            "avg": 0.724681516587677
+        },
+        "vacancy_operation_success_rate": {
+            "passes": 174,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 334.5878659952606,
+            "min": 173.016,
+            "med": 316.0475,
+            "p(90)": 460.60271000000006,
+            "p(95)": 525.3531449999997,
+            "p(99)": 568.7016199999996,
+            "max": 609.0257
+        },
+        "vus_max": {
+            "max": 8,
+            "value": 8,
+            "min": 8
+        },
+        "vacancy_pagination_page_duration": {
+            "p(95)": 356.812815,
+            "p(99)": 384.86011599999983,
+            "max": 411.6152,
+            "avg": 308.82734000000005,
+            "min": 242.7176,
+            "med": 310.7421,
+            "p(90)": 353.05039,
+            "thresholds": {
+                "max<5000": false,
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false
+            }
+        },
+        "data_received": {
+            "rate": 9806.42254799829,
+            "count": 2673441
+        },
+        "http_req_duration{module:candidates}": {
+            "min": 196.5685,
+            "med": 313.23765000000003,
+            "p(90)": 357.45509999999996,
+            "p(95)": 377.22616499999987,
+            "p(99)": 415.07920199999995,
+            "max": 448.1834,
+            "avg": 311.95968190476185,
+            "thresholds": {
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false
+            }
+        },
+        "candidate_filter_duration": {
+            "avg": 317.8300846153846,
+            "min": 196.5685,
+            "med": 313.54115,
+            "p(90)": 380.52178999999995,
+            "p(95)": 408.54915,
+            "p(99)": 431.42842100000007,
+            "max": 448.1834,
+            "thresholds": {
+                "p(99)<3000": false,
+                "max<5000": false,
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false
+            }
+        },
+        "candidate_search_duration": {
+            "max": 363.3172,
+            "avg": 309.17184,
+            "min": 215.7071,
+            "med": 317.32825,
+            "p(90)": 345.78256000000005,
+            "p(95)": 356.01988,
+            "p(99)": 361.577287,
+            "thresholds": {
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false,
+                "avg<1000": false
+            }
+        },
+        "candidate_list_duration": {
+            "p(90)": 357.6127,
+            "p(95)": 368.217375,
+            "p(99)": 375.98278999999997,
+            "max": 381.588,
+            "avg": 310.51411666666667,
+            "min": 234.3128,
+            "med": 313.1258,
+            "thresholds": {
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false
+            }
+        },
+        "http_req_duration{module:login}": {
+            "avg": 357.96869279069773,
+            "min": 173.016,
+            "med": 329.9433,
+            "p(90)": 523.13637,
+            "p(95)": 548.87627,
+            "p(99)": 578.7149079999999,
+            "max": 609.0257,
+            "thresholds": {
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false
+            }
+        },
+        "http_req_duration{module:vacancies}": {
+            "p(95)": 368.5235,
+            "p(99)": 391.699327,
+            "max": 417.0087,
+            "avg": 308.598469607843,
+            "min": 198.7952,
+            "med": 308.28895,
+            "p(90)": 353.47348000000005,
+            "thresholds": {
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false
+            }
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0.504185,
+            "p(99)": 0.6772789999999991,
+            "max": 0.7894,
+            "avg": 0.040692298578199046
+        },
+        "http_reqs": {
+            "count": 844,
+            "rate": 3.0958680705916297
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 844,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "login_transaction_duration": {
+            "min": 1108,
+            "med": 1426,
+            "p(90)": 1559,
+            "p(95)": 1615.3,
+            "p(99)": 1675.46,
+            "max": 1762,
+            "avg": 1425.6990291262136,
+            "thresholds": {
+                "avg<2000": false,
+                "p(90)<2500": false,
+                "p(95)<3000": false,
+                "p(99)<4500": false,
+                "max<6000": false
+            }
+        },
+        "http_req_receiving": {
+            "min": 0,
+            "med": 2.46105,
+            "p(90)": 11.99767,
+            "p(95)": 14.144729999999996,
+            "p(99)": 16.856527999999997,
+            "max": 21.1499,
+            "avg": 4.777057109004738
+        },
+        "vacancy_search_duration": {
+            "avg": 306.5860575757575,
+            "min": 212.2426,
+            "med": 296.1486,
+            "p(90)": 358.9614,
+            "p(95)": 374.91518,
+            "p(99)": 383.760452,
+            "max": 385.6097,
+            "thresholds": {
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false
+            }
+        },
+        "candidate_pagination_duration": {
+            "avg": 621.9032258064516,
+            "min": 497,
+            "med": 622,
+            "p(90)": 689,
+            "p(95)": 697.5,
+            "p(99)": 789.6999999999999,
+            "max": 829,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "vacancy_filter_duration": {
+            "med": 315.1081,
+            "p(90)": 346.9074,
+            "p(95)": 361.89473000000004,
+            "p(99)": 371.828942,
+            "max": 372.8261,
+            "avg": 311.1643,
+            "min": 247.2615,
+            "thresholds": {
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false
+            }
+        },
+        "candidate_pagination_page_duration": {
+            "p(99)": 409.90487,
+            "max": 428.6825,
+            "avg": 309.9239016129032,
+            "min": 200.6644,
+            "med": 311.80745,
+            "p(90)": 352.89354999999995,
+            "p(95)": 379.6707049999999,
+            "thresholds": {
+                "avg<1000": false,
+                "p(90)<1200": false,
+                "p(95)<1500": false,
+                "p(99)<3000": false,
+                "max<5000": false
+            }
+        },
+        "iterations": {
+            "count": 456,
+            "rate": 1.672649099750928
+        },
+        "http_req_tls_handshaking": {
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "login_success_rate": {
+            "passes": 103,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "candidate_operation_success_rate": {
+            "passes": 179,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 8
+        },
+        "http_req_connecting": {
+            "p(90)": 1.2143100000000002,
+            "p(95)": 1.4949799999999998,
+            "p(99)": 1.8736579999999987,
+            "max": 2.1514,
+            "avg": 0.658299289099526,
+            "min": 0,
+            "med": 0.5323
+        },
+        "http_req_waiting": {
+            "avg": 329.7701165876776,
+            "min": 165.258,
+            "med": 312.18730000000005,
+            "p(90)": 456.72185,
+            "p(95)": 517.652075,
+            "p(99)": 562.6855879999999,
+            "max": 594.7079
+        },
+        "iteration_duration": {
+            "p(90)": 3484.0813,
+            "p(95)": 3853.124525,
+            "p(99)": 4354.294489999999,
+            "max": 4497.6589,
+            "avg": 2624.48114122807,
+            "min": 1297.5221,
+            "med": 2655.2368500000002
+        }
+    }
+}
