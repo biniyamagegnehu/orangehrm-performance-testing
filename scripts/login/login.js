@@ -1,31 +1,28 @@
 import http from 'k6/http';
 import { check } from 'k6';
-import { Rate, Trend } from 'k6/metrics';
+import { getBaseUrl, validateCredentialsEnv } from '../lib/auth.js';
+import {
+    applyThinkTime,
+    buildWorkloadOptions,
+    getScenarioName,
+} from '../lib/config.js';
+import {
+    buildThresholds,
+    loginSuccessRate,
+    loginTransactionDuration,
+    recordHttpStatus,
+} from '../lib/metrics.js';
 
-// Custom metrics for the end-to-end login transaction
-const loginTransactionDuration = new Trend('login_transaction_duration', true);
-const loginSuccessRate = new Rate('login_success_rate');
-
-const DEFAULT_BASE_URL = 'http://localhost/orangehrm/web/index.php';
-const BASE_URL = (__ENV.OHRM_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, '');
+const BASE_URL = getBaseUrl();
 const USERNAME = __ENV.OHRM_USERNAME || '';
 const PASSWORD = __ENV.OHRM_PASSWORD || '';
+const SCENARIO_NAME = getScenarioName();
 
-// Initial smoke test configuration (1 VU, 1 iteration) with provisional thresholds.
-// Adjust thresholds after collecting baseline measurements.
-export const options = {
-    vus: 1,
-    iterations: 1,
-    tags: {
-        module: 'login',
-    },
-    thresholds: {
-        http_req_failed: ['rate<0.01'],
-        checks: ['rate>0.99'],
-        login_success_rate: ['rate>0.99'],
-        login_transaction_duration: ['p(95)<1500'],
-    },
-};
+// Login always runs a fresh authentication per iteration (noCookiesReset: false).
+export const options = buildWorkloadOptions('login', {
+    noCookiesReset: false,
+    thresholds: buildThresholds('login'),
+});
 
 function inspectCredentialShape(value) {
     return {
@@ -46,11 +43,7 @@ export function setup() {
             `passwordPresent=${passShape.present} (len=${passShape.length}, edgeWhitespace=${passShape.edgeWhitespace}, controlChars=${passShape.controlChars})`
     );
 
-    if (!USERNAME || !PASSWORD) {
-        throw new Error(
-            'Missing required environment variables: OHRM_USERNAME and OHRM_PASSWORD must be set.'
-        );
-    }
+    validateCredentialsEnv(USERNAME, PASSWORD);
 }
 
 /**
@@ -124,12 +117,11 @@ export default function () {
 
     try {
         // 1. Request the OrangeHRM login page
+        const loginPageTags = { module: 'login', operation: 'login_page' };
         const loginPageRes = http.get(`${BASE_URL}/auth/login`, {
-            tags: {
-                module: 'login',
-                operation: 'login_page',
-            },
+            tags: loginPageTags,
         });
+        recordHttpStatus(loginPageRes, loginPageTags);
 
         const loginPageOk = check(loginPageRes, {
             'login page returns HTTP 200': (r) => r.status === 200,
@@ -166,22 +158,17 @@ export default function () {
         }
 
         // 3. Submit login credentials without auto-redirect so we can inspect the redirect hop
+        const authTags = { module: 'login', operation: 'authentication' };
         const formPayload = {
             _token: csrfToken,
             username: USERNAME,
             password: PASSWORD,
         };
-        const postRes = http.post(
-            `${BASE_URL}/auth/validate`,
-            formPayload,
-            {
-                redirects: 0,
-                tags: {
-                    module: 'login',
-                    operation: 'authentication',
-                },
-            }
-        );
+        const postRes = http.post(`${BASE_URL}/auth/validate`, formPayload, {
+            redirects: 0,
+            tags: authTags,
+        });
+        recordHttpStatus(postRes, authTags);
 
         const redirectHistory = [`POST /auth/validate -> ${postRes.status}`];
         let authRes = postRes;
@@ -196,11 +183,9 @@ export default function () {
             hops += 1;
             authRes = http.get(nextUrl, {
                 redirects: 0,
-                tags: {
-                    module: 'login',
-                    operation: 'authentication',
-                },
+                tags: authTags,
             });
+            recordHttpStatus(authRes, authTags);
             redirectHistory.push(`GET ${nextUrl} -> ${authRes.status}`);
         }
 
@@ -233,12 +218,11 @@ export default function () {
         }
 
         // 4. Request the authenticated dashboard page explicitly
+        const dashboardTags = { module: 'login', operation: 'authenticated_dashboard' };
         const dashboardRes = http.get(`${BASE_URL}/dashboard/index`, {
-            tags: {
-                module: 'login',
-                operation: 'authenticated_dashboard',
-            },
+            tags: dashboardTags,
         });
+        recordHttpStatus(dashboardRes, dashboardTags);
 
         const dashboardOk = check(dashboardRes, {
             'dashboard returns HTTP 200': (r) => r.status === 200,
@@ -265,5 +249,9 @@ export default function () {
     } finally {
         loginTransactionDuration.add(Date.now() - txStart);
         loginSuccessRate.add(transactionSucceeded);
+    }
+
+    if (SCENARIO_NAME !== 'smoke') {
+        applyThinkTime();
     }
 }
