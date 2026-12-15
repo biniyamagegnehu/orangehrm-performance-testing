@@ -1,0 +1,19 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Node dependencies (if any local tooling is added)
+node_modules/
+
+# Log files
+*.log
+logs/
+
+# Operating-system temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
